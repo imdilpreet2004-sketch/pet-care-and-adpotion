@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paws & Pals - Pet Care & Adoption</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind for custom colors and Inter font -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-teal': '#10b981', // Emerald 500
+                        'secondary-orange': '#f97316', // Orange 600
+                        'accent-blue': '#3b82f6', // Blue 500
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- Load Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles for smooth scrolling and clean look */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-primary-teal tracking-wider">Paws & Pals</a>
+            <nav class="hidden md:flex space-x-6 text-lg font-medium">
+                <a href="#services" class="hover:text-secondary-orange transition duration-200">Services</a>
+                <a href="#adoption" class="hover:text-secondary-orange transition duration-200">Adopt</a>
+                <a href="#about" class="hover:text-secondary-orange transition duration-200">About Us</a>
+                <a href="#contact" class="hover:text-secondary-orange transition duration-200">Contact</a>
+            </nav>
+            <a href="#adoption" class="hidden md:block bg-secondary-orange text-white py-2 px-4 rounded-full font-semibold hover:bg-orange-700 transition duration-300 shadow-lg">
+                Find a Pet
+            </a>
+            <!-- Mobile Menu Button (Hamburger) -->
+            <button id="mobile-menu-button" class="md:hidden p-2 text-gray-700 rounded-lg hover:bg-gray-100">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                </svg>
+            </button>
+        </div>
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white px-4 pb-4 shadow-inner">
+            <nav class="flex flex-col space-y-2">
+                <a href="#services" class="block py-2 text-gray-800 hover:bg-gray-100 rounded-lg">Services</a>
+                <a href="#adoption" class="block py-2 text-gray-800 hover:bg-gray-100 rounded-lg">Adopt</a>
+                <a href="#about" class="block py-2 text-gray-800 hover:bg-gray-100 rounded-lg">About Us</a>
+                <a href="#contact" class="block py-2 text-gray-800 hover:bg-gray-100 rounded-lg">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="bg-primary-teal/90 py-16 md:py-24 text-white text-center shadow-xl">
+            <div class="container mx-auto px-4">
+                <div class="max-w-3xl mx-auto">
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-4 leading-tight">
+                        Every Pet Deserves a Loving Home.
+                    </h1>
+                    <p class="text-xl sm:text-2xl mb-8 font-light opacity-90">
+                        Find your new best friend or access the highest quality care for your current one.
+                    </p>
+                    <a href="#adoption" class="inline-block bg-secondary-orange text-white text-xl font-bold py-3 px-8 rounded-full shadow-2xl hover:bg-orange-700 transition duration-300 transform hover:scale-105">
+                        Start Adoption Journey
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-16 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-900">Our Comprehensive Services</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                    <!-- Service Card 1: Adoption -->
+                    <div class="bg-gray-50 p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-t-4 border-accent-blue">
+                        <div class="text-accent-blue mb-4">
+                            <!-- SVG: Heart/Adoption Icon -->
+                            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-gray-900">Pet Adoption</h3>
+                        <p class="text-gray-600">Browse our loving dogs, cats, and small animals waiting for their forever families. We facilitate safe, thoughtful matches.</p>
+                    </div>
+
+                    <!-- Service Card 2: Veterinary Care -->
+                    <div class="bg-gray-50 p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-t-4 border-primary-teal">
+                        <div class="text-primary-teal mb-4">
+                            <!-- SVG: Syringe/Vet Icon -->
+                            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.001 12.001 0 0012 21a12.001 12.001 0 008.618-3.04z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-gray-900">Veterinary Health</h3>
+                        <p class="text-gray-600">From routine check-ups and vaccinations to advanced medical care, our team keeps your pets healthy and happy.</p>
+                    </div>
+
+                    <!-- Service Card 3: Training & Behavior -->
+                    <div class="bg-gray-50 p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-t-4 border-secondary-orange">
+                        <div class="text-secondary-orange mb-4">
+                            <!-- SVG: Paw/Training Icon -->
+                            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3 text-gray-900">Behavioral Training</h3>
+                        <p class="text-gray-600">Expert-led classes and private sessions to help address behavioral issues and strengthen the bond with your pet.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Adoptable Pets Section -->
+        <section id="adoption" class="py-16 bg-gray-100">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 text-gray-900">Our Adoptable Friends</h2>
+                <p class="text-center text-lg text-gray-600 mb-8">Ready to welcome a new family member? Meet the lovely pets waiting for you!</p>
+
+                <!-- Filter Controls -->
+                <div class="flex flex-wrap justify-center space-x-2 md:space-x-4 mb-10">
+                    <button data-filter="all" class="filter-btn bg-primary-teal text-white py-2 px-6 rounded-full font-medium hover:bg-emerald-600 transition duration-200 shadow-md">All Pets</button>
+                    <button data-filter="dog" class="filter-btn bg-white text-gray-700 py-2 px-6 rounded-full font-medium border border-gray-300 hover:bg-gray-100 transition duration-200">Dogs</button>
+                    <button data-filter="cat" class="filter-btn bg-white text-gray-700 py-2 px-6 rounded-full font-medium border border-gray-300 hover:bg-gray-100 transition duration-200">Cats</button>
+                    <button data-filter="available" class="filter-btn bg-white text-gray-700 py-2 px-6 rounded-full font-medium border border-gray-300 hover:bg-gray-100 transition duration-200">Available</button>
+                </div>
+
+                <!-- Pet Grid -->
+                <div id="pet-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Pet cards will be inserted here by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="py-16 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-wrap items-center">
+                    <div class="w-full lg:w-1/2 lg:pr-12 mb-8 lg:mb-0">
+                        <img src="https://placehold.co/700x450/3b82f6/FFFFFF?text=Team+and+Happy+Pet" alt="Happy pet with care team" class="rounded-xl shadow-2xl object-cover w-full h-auto">
+                    </div>
+                    <div class="w-full lg:w-1/2">
+                        <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-900">Dedicated to Animal Welfare</h2>
+                        <p class="text-lg text-gray-600 mb-4">
+                            Paws & Pals was founded in 2010 with a mission to connect animals in need with caring families. We operate a no-kill shelter and partner with local vets to ensure every pet receives the best start in their new life.
+                        </p>
+                        <ul class="space-y-2 text-gray-700 list-inside">
+                            <li class="flex items-start">
+                                <!-- SVG Checkmark -->
+                                <svg class="w-5 h-5 mr-2 mt-1 text-primary-teal flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                <span class="text-md">Over 5,000 successful adoptions to date.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 mr-2 mt-1 text-primary-teal flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                <span class="text-md">Comprehensive post-adoption support.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 mr-2 mt-1 text-primary-teal flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                <span class="text-md">Committed to ethical and humane pet care standards.</span>
+                            </li>
+                        </ul>
+                        <a href="#contact" class="mt-6 inline-block text-accent-blue font-semibold hover:text-blue-700 transition duration-300">
+                            Volunteer or Donate &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-16 bg-gray-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-10 text-gray-900">Get In Touch</h2>
+                <div class="max-w-xl mx-auto bg-white p-8 rounded-xl shadow-2xl">
+                    <form onsubmit="handleContactSubmit(event)">
+                        <div class="mb-5">
+                            <label for="name" class="block text-gray-700 font-medium mb-2">Full Name</label>
+                            <input type="text" id="name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-primary-teal focus:border-primary-teal transition duration-200">
+                        </div>
+                        <div class="mb-5">
+                            <label for="email" class="block text-gray-700 font-medium mb-2">Email Address</label>
+                            <input type="email" id="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-primary-teal focus:border-primary-teal transition duration-200">
+                        </div>
+                        <div class="mb-5">
+                            <label for="message" class="block text-gray-700 font-medium mb-2">Your Message</label>
+                            <textarea id="message" rows="4" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-primary-teal focus:border-primary-teal transition duration-200"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary-teal text-white font-bold py-3 rounded-lg hover:bg-emerald-600 transition duration-300 shadow-lg">
+                            Send Message
+                        </button>
+                    </form>
+                    <div id="contact-message" class="mt-4 text-center hidden"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="mb-4">
+                <p class="text-xl font-bold text-primary-teal">Paws & Pals</p>
+                <p class="text-sm text-gray-400">Making tails wag since 2010.</p>
+            </div>
+            <div class="flex justify-center space-x-6 text-gray-400 mb-4">
+                <a href="#" class="hover:text-white transition duration-200">Privacy Policy</a>
+                <a href="#" class="hover:text-white transition duration-200">Terms of Use</a>
+            </div>
+            <p class="text-sm text-gray-400">&copy; 2025 Paws & Pals. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        // --- Pet Data (Static for Demo) ---
+        const PET_DATA = [
+            { id: 1, name: "Sparky", type: "dog", breed: "Beagle Mix", age: 2, image: "https://placehold.co/400x300/F97316/FFFFFF?text=Sparky", status: "available" },
+            { id: 2, name: "Mittens", type: "cat", breed: "Siamese", age: 5, image: "https://placehold.co/400x300/4F46E5/FFFFFF?text=Mittens", status: "available" },
+            { id: 3, name: "Buster", type: "dog", breed: "Bulldog", age: 7, image: "https://placehold.co/400x300/10B981/FFFFFF?text=Buster", status: "adopted" },
+            { id: 4, name: "Shadow", type: "cat", breed: "Domestic Shorthair", age: 1, image: "https://placehold.co/400x300/FBBF24/FFFFFF?text=Shadow", status: "available" },
+            { id: 5, name: "Pippin", type: "dog", breed: "Golden Retriever", age: 4, image: "https://placehold.co/400x300/C026D3/FFFFFF?text=Pippin", status: "available" },
+            { id: 6, name: "Luna", type: "cat", breed: "Maine Coon", age: 3, image: "https://placehold.co/400x300/06B6D4/FFFFFF?text=Luna", status: "available" },
+        ];
+
+        // --- Utility Functions ---
+
+        /**
+         * Generates the HTML card for a single pet.
+         * @param {Object} pet - The pet data object.
+         */
+        function createPetCard(pet) {
+            const statusColor = pet.status === 'adopted' ? 'bg-red-500' : 'bg-primary-teal';
+            const statusText = pet.status === 'adopted' ? 'Adopted' : 'Available';
+
+            return `
+                <div class="pet-card bg-white rounded-xl shadow-lg overflow-hidden transition duration-300 hover:shadow-xl transform hover:-translate-y-1" data-type="${pet.type}" data-status="${pet.status}">
+                    <img src="${pet.image}" alt="${pet.name}" class="w-full h-48 object-cover object-center" onerror="this.onerror=null; this.src='https://placehold.co/400x300/CCCCCC/000000?text=No+Image';">
+                    <div class="p-5">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-2xl font-bold text-gray-900">${pet.name}</h3>
+                            <span class="text-xs font-semibold uppercase px-3 py-1 rounded-full ${statusColor} text-white">${statusText}</span>
+                        </div>
+                        <p class="text-gray-600 mb-2">Breed: <span class="font-medium text-gray-800">${pet.breed}</span></p>
+                        <p class="text-gray-600 mb-4">Age: <span class="font-medium text-gray-800">${pet.age} years</span></p>
+                        <button onclick="alert('Thank you for your interest in ${pet.name}! Please fill out the adoption form on the Contact page.')" class="w-full bg-secondary-orange text-white py-2 rounded-lg font-semibold hover:bg-orange-700 transition duration-200 ${pet.status === 'adopted' ? 'opacity-50 cursor-not-allowed' : ''}" ${pet.status === 'adopted' ? 'disabled' : ''}>
+                            ${pet.status === 'adopted' ? 'Already Adopted' : 'I Want to Adopt!'}
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        /**
+         * Renders all pets into the DOM.
+         */
+        function renderPets(petsToRender) {
+            const grid = document.getElementById('pet-grid');
+            grid.innerHTML = petsToRender.map(createPetCard).join('');
+        }
+
+        /**
+         * Filters pet cards based on the selected criteria.
+         * @param {string} filter - The criteria ('all', 'dog', 'cat', 'available').
+         */
+        function filterPets(filter) {
+            const cards = document.querySelectorAll('.pet-card');
+            cards.forEach(card => {
+                const type = card.getAttribute('data-type');
+                const status = card.getAttribute('data-status');
+
+                let show = false;
+
+                switch (filter) {
+                    case 'all':
+                        show = true;
+                        break;
+                    case 'dog':
+                    case 'cat':
+                        show = type === filter && status === 'available';
+                        break;
+                    case 'available':
+                        show = status === 'available';
+                        break;
+                }
+
+                card.classList.toggle('hidden', !show);
+            });
+
+            // Update button styles
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const isSelected = btn.getAttribute('data-filter') === filter;
+                if (isSelected) {
+                    btn.classList.remove('bg-white', 'text-gray-700', 'border-gray-300', 'hover:bg-gray-100');
+                    btn.classList.add('bg-primary-teal', 'text-white', 'hover:bg-emerald-600');
+                } else {
+                    btn.classList.remove('bg-primary-teal', 'text-white', 'hover:bg-emerald-600');
+                    btn.classList.add('bg-white', 'text-gray-700', 'border-gray-300', 'hover:bg-gray-100');
+                }
+            });
+        }
+
+        /**
+         * Handles the contact form submission (simulated).
+         */
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const messageDiv = document.getElementById('contact-message');
+            messageDiv.classList.remove('hidden');
+            messageDiv.classList.add('bg-green-100', 'border', 'border-green-400', 'text-green-700', 'px-4', 'py-3', 'rounded', 'relative');
+            messageDiv.innerHTML = 'Thank you! Your message has been received. We will get back to you shortly.';
+            
+            // Optionally clear the form
+            event.target.reset();
+
+            // Hide the message after a few seconds
+            setTimeout(() => {
+                messageDiv.classList.add('hidden');
+                messageDiv.classList.remove('bg-green-100', 'border', 'border-green-400', 'text-green-700', 'px-4', 'py-3', 'rounded', 'relative');
+                messageDiv.innerHTML = '';
+            }, 5000);
+        }
+
+        // --- Event Listeners and Initialization ---
+
+        window.onload = function() {
+            // 1. Initial Pet Rendering
+            renderPets(PET_DATA);
+            // Ensure initial filtering is applied (All Pets)
+            filterPets('all');
+
+            // 2. Attach Filter Event Listeners
+            document.querySelectorAll('.filter-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    const filter = button.getAttribute('data-filter');
+                    filterPets(filter);
+                });
+            });
+            
+            // 3. Mobile Menu Toggle
+            const menuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            menuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Close mobile menu when a link is clicked
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        };
+    </script>
+</body>
+</html>
